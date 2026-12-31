@@ -1,77 +1,62 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
-
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
 :root {
-  --bg: #080808;
-  --surface: #111111;
-  --surface-2: #1a1a1a;
-  --border: rgba(255,255,255,0.04);
-  --brand: #D21404;
-  --brand-light: #b01203;
+  --garnet: #8c0f1c;
+  --yellow: #ffc72c;
+  --focus: #2f5bff;
+
+  --edge: 44px;
+
+  color-scheme: light;
 }
 
-* {
+@media (max-width: 699px), (max-height: 500px) {
+  :root {
+    --edge: 14px;
+  }
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
 html {
-  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
-  background-color: var(--bg);
-  color: #e5e5e5;
-  font-family: 'Inter', system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  min-height: 100svh;
+  color: #000;
+  font-family: var(--font-text), system-ui, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.4;
 }
 
-::selection {
-  background: rgba(97, 12, 4, 0.4);
-  color: #fff;
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 0.08em;
 }
 
-::-webkit-scrollbar {
-  width: 4px;
-}
-::-webkit-scrollbar-track {
-  background: #111;
-}
-::-webkit-scrollbar-thumb {
-  background: #333;
-  border-radius: 2px;
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
 }
 
-.section-label {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.65rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--brand);
+:focus-visible {
+  outline: 4px solid var(--focus);
+  outline-offset: 3px;
 }
 
-.card-glass {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  transition: border-color 0.2s ease, transform 0.2s ease;
-}
-
-.card-glass:hover {
-  border-color: rgba(255,255,255,0.14);
-  transform: translateY(-2px);
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-6px); }
-}
-
-.float {
-  animation: float 4s ease-in-out infinite;
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

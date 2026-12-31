@@ -1,85 +1,42 @@
-"use client";
+import Link from "next/link";
+import type { MouseEvent, Ref } from "react";
+import { PROJECTS, ROLES } from "@/content/portfolio";
+import styles from "./Navbar.module.css";
 
-import { useState, useEffect } from "react";
+const LINKS = [
+  { label: "Tyler", href: "/" },
+  { label: "Work", href: `/#${ROLES[0].id}` },
+  { label: "Projects", href: `/#${PROJECTS[0].id}` },
+  { label: "Skills", href: "/#skills" },
+  { label: "Contact", href: "/#contact" },
+] as const;
 
-const links = [
-  { label: "Projects", href: "#projects" },
-  { label: "Stack", href: "#stack" },
-  { label: "Experience", href: "#experience" },
-];
+export type Section = (typeof LINKS)[number]["label"];
 
-export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
+export default function Navbar({
+  current,
+  onPick,
+  ref,
+}: {
+  current?: Section;
+  onPick?: (href: string, event: MouseEvent<HTMLAnchorElement>) => void;
+  ref?: Ref<HTMLElement>;
+}) {
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-[#080808]/90 backdrop-blur-md border-b border-white/5"
-          : "bg-transparent"
-      }`}
-    >
-      <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-        <a
-          href="#"
-          className="font-mono text-sm text-[#D21404] tracking-wider hover:text-[#b01203] transition-colors"
+    <nav ref={ref} className={styles.nav} aria-label="Main">
+      {LINKS.map(({ label, href }) => (
+        <Link
+          key={label}
+          href={href}
+          aria-current={label === current ? "page" : undefined}
+          onClick={(event) => {
+            const newTab = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
+            if (!newTab) onPick?.(href, event);
+          }}
         >
-          TZ<span className="text-white/30">_</span>
-        </a>
-
-        {/* Desktop links */}
-        <div className="hidden md:flex items-center gap-8">
-          {links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className="text-sm text-white/50 hover:text-white transition-colors"
-            >
-              {l.label}
-            </a>
-          ))}
-          <a
-            href="#contact"
-            className="text-sm px-4 py-2 rounded-full border border-[#D21404]/40 text-[#D21404] hover:bg-[#D21404]/10 transition-all"
-          >
-            Contact Me
-          </a>
-        </div>
-
-        {/* Mobile hamburger */}
-        <button
-          onClick={() => setMenuOpen(!menuOpen)}
-          className="md:hidden flex flex-col gap-1.5 p-1"
-          aria-label="Menu"
-        >
-          <span className={`block w-5 h-px bg-white/70 transition-all ${menuOpen ? "rotate-45 translate-y-2" : ""}`} />
-          <span className={`block w-5 h-px bg-white/70 transition-all ${menuOpen ? "opacity-0" : ""}`} />
-          <span className={`block w-5 h-px bg-white/70 transition-all ${menuOpen ? "-rotate-45 -translate-y-2" : ""}`} />
-        </button>
-      </div>
-
-      {/* Mobile menu */}
-      {menuOpen && (
-        <div className="md:hidden bg-[#111]/95 backdrop-blur-md border-t border-white/5 px-6 py-6 flex flex-col gap-4">
-          {links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              onClick={() => setMenuOpen(false)}
-              className="text-white/70 hover:text-white text-base transition-colors"
-            >
-              {l.label}
-            </a>
-          ))}
-        </div>
-      )}
+          {label}
+        </Link>
+      ))}
     </nav>
   );
 }
