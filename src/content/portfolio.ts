@@ -99,7 +99,6 @@ export const ROLES: Role[] = [
     did: [
       "I was on the exec board of USC’s chapter of KTP, a co-ed professional tech fraternity.",
       "I ran the marketing and branding we used to recruit on campus.",
-      "I helped members find jobs and meet other people in tech.",
     ],
   },
 ];
